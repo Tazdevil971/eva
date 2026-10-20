@@ -2,6 +2,6 @@
 pkgs.mkShell {
   nativeBuildInputs = [
     pkgs.eva-toolchain.normal
-    pkgs.zed-editor
+    pkgs.probe-rs-tools
   ];
 }
