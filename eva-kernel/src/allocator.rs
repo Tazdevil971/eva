@@ -10,8 +10,8 @@ use crate::rt::pause::{PauseCell, with_pause};
 struct KAlloc(PauseCell<RefCell<Heap>>);
 
 impl KAlloc {
-    unsafe fn new(start: *mut u8, end: *mut u8) -> Self {
-        let heap = unsafe { Heap::new(start, end.byte_offset_from_unsigned(start)) };
+    unsafe fn new(start: *mut (), end: *mut ()) -> Self {
+        let heap = unsafe { Heap::new(start as *mut u8, end.byte_offset_from_unsigned(start)) };
 
         Self::from_heap(heap)
     }
@@ -52,7 +52,7 @@ unsafe impl GlobalAlloc for KAlloc {
 #[global_allocator]
 static mut ALLOCATOR: KAlloc = KAlloc::empty();
 
-pub unsafe fn init(start: *mut u8, end: *mut u8) {
+pub unsafe fn init(start: *mut (), end: *mut ()) {
     unsafe { ALLOCATOR = KAlloc::new(start, end) }
 }
 
