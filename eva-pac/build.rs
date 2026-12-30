@@ -22,6 +22,8 @@ fn main() {
         );
     } else if target_chip == "host" {
         println!("cargo::rustc-cfg=target_chip_family=\"host\"");
+    } else if target_chip == "esp32c5" {
+        println!("cargo::rustc-cfg=target_chip_family=\"esp32c5\"");
     } else {
         println!(
             "cargo::error=The selected target_chip ({target_chip}) is not supported by eva-pac"
