@@ -13,3 +13,6 @@ eva-bsp-linux = { workspace = true }
 
 [target.'cfg(target_arch = "arm")'.dependencies]
 eva-bsp-stm32f767 = { workspace = true }
+
+[target.'cfg(target_arch = "riscv32")'.dependencies]
+eva-bsp-esp32c5 = { workspace = true }
