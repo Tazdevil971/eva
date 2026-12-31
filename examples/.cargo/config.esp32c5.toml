@@ -1,0 +1,27 @@
+[env]
+EVA_TARGET_CHIP = "esp32c5"
+CROSS_COMPILE = "riscv32-none-elf"
+
+[target.riscv32imac-eva-elf]
+runner = "probe-rs run --chip esp32c5"
+
+[build]
+target = "../riscv32imac-eva-elf.json"
+
+# For fine tuning these settings, please refer to https://doc.rust-lang.org/cargo/reference/profiles.html
+[profile.dev]
+# The default debug profile is too slow and too big for resource-constrained devices.
+# Always build with some optimizations enabled.
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1     # LLVM can perform better optimizations using a single thread
+debug         = 2     # prefer slower builds but better debugging experience
+lto           = 'fat'
+opt-level     = 's'
+
+[unstable]
+build-std = ["core", "alloc", "std", "panic_abort"]
+# build-std = ["core", "alloc"]
+build-std-features = ["compiler-builtins-mem"]
+json-target-spec = true 
